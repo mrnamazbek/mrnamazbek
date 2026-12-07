@@ -3,6 +3,7 @@ import type { Page } from "@playwright/test";
 const navigationReads = new Set(["/studio", "/studio/connect", "/", "/v2"]);
 const moduleSlugs = new Set([
   "policy-workflow",
+  "fact-history",
   "data-explorer",
   "architecture",
   "interface-lab",
@@ -65,7 +66,12 @@ export async function trapDemoRequests(
       ) &&
       (url.pathname.startsWith("/_next/static/") ||
         url.pathname === "/favicon.ico");
-    if (frameworkRead || assetRead) return route.continue();
+    const siteIconRead =
+      localGet &&
+      url.pathname === "/icon.svg" &&
+      /^\?icon\.[a-zA-Z0-9_-]{1,128}\.svg$/.test(url.search) &&
+      ["image", "other"].includes(request.resourceType());
+    if (frameworkRead || assetRead || siteIconRead) return route.continue();
     unexpected.push(`${request.method()} ${url.pathname}`);
     return route.abort();
   });

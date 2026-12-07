@@ -350,6 +350,56 @@
 .caseBody h2 { font-size: clamp(1.65rem, 4vw, 2.75rem); font-weight: 540; line-height: 1.1; letter-spacing: -0.045em; }
 .caseFlow { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0 1.5rem; font: 0.85rem var(--font-mono, monospace); }
 .decision h3 { font-weight: 650; }
+.reconciliation { scroll-margin-top: 7rem; }
+.reconciliationControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.8rem 1.5rem;
+  margin-top: 1.15rem;
+}
+.reconciliationControls label:first-child { display: grid; gap: 0.3rem; }
+.reconciliationControls select {
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--surface);
+}
+.reconciliationSummary { font: 0.85rem/1.6 var(--font-mono, monospace); }
+.reconciliationBlocked {
+  margin-block: 0.85rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0.55rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.reconciliationBlocked p {
+  margin: 0;
+  color: inherit;
+  font-weight: 600;
+}
+.reconciliationIssues {
+  list-style: disc;
+  margin: 0.55rem 0 0;
+  padding-left: 1.15rem;
+  font: 0.85rem/1.6 var(--font-mono, monospace);
+  color: var(--muted);
+}
+.reconciliationIssues li + li { margin-top: 0.2rem; }
+.reconciliationTable { width: 100%; table-layout: fixed; margin-block: 0.75rem; font-size: 0.9rem; }
+.reconciliationTable th, .reconciliationTable td {
+  padding: 0.55rem clamp(0.25rem, 1.25vw, 0.7rem);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.reconciliationTable th:first-child { width: 32%; }
+.reconciliationTable th { font-weight: 600; }
+.reconciliationTable td { color: var(--muted); font-variant-numeric: tabular-nums; }
+.reconciliation > a { margin-top: 0.8rem; }
 .caseActions { padding-block: 0.5rem 2rem; }
 .nextCase {
   display: flex;

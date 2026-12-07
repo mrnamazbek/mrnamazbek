@@ -60,7 +60,7 @@ export const engineeringWork = [
     lesson: "Before expanding automation, build a labeled evaluation set, handle ambiguous input, and add a review step before consequential changes.",
     practice: ["Structured model output", "Evaluation and human review", "AI workflows with observable failure states"],
     log: ["etl-ai-feature-pipelines", "Design reliable inputs for AI"],
-    lab: ["/studio/modules/policy-workflow", "Step through a decision"],
+    lab: ["/studio/modules/fact-history", "Inspect fact history"],
   },
 ] as const;
 

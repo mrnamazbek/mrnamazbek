@@ -5,6 +5,7 @@ const routes = [
   "/studio",
   ...[
     "policy-workflow",
+    "fact-history",
     "data-explorer",
     "architecture",
     "interface-lab",

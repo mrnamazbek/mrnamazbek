@@ -37,7 +37,7 @@ export function CapabilityMatrix(): React.JSX.Element {
                 <span className={styles.badge}>{module.boundary}</span>
               </div>
               <div className={styles.specimen} aria-hidden="true">
-                {index === 0 ? (
+                {module.slug === "policy-workflow" ? (
                   <>
                     <span style={{ border: "1px solid #5b8a9d", padding: 12 }}>
                       240 LAB
@@ -46,7 +46,14 @@ export function CapabilityMatrix(): React.JSX.Element {
                     <span style={{ color: "#99e0c0" }}>ALLOW ✓</span>
                   </>
                 ) : null}
-                {index === 1 ? (
+                {module.slug === "fact-history" ? (
+                  <>
+                    <span>500 USD</span>
+                    <span>→</span>
+                    <span style={{ color: "#99e0c0" }}>1,200 USD</span>
+                  </>
+                ) : null}
+                {module.slug === "data-explorer" ? (
                   <svg viewBox="0 0 260 90">
                     {[0, 1, 2].map((i) => (
                       <g key={i} transform={`translate(8 ${i * 28 + 4})`}>
@@ -57,7 +64,7 @@ export function CapabilityMatrix(): React.JSX.Element {
                     ))}
                   </svg>
                 ) : null}
-                {index === 2 ? (
+                {module.slug === "architecture" ? (
                   <svg viewBox="0 0 260 90">
                     <path d="M30 45H230" stroke="#567f93" />
                     {[30, 95, 165, 230].map((x, i) => (
@@ -76,7 +83,7 @@ export function CapabilityMatrix(): React.JSX.Element {
                     ))}
                   </svg>
                 ) : null}
-                {index === 3 ? (
+                {module.slug === "interface-lab" ? (
                   <>
                     <span
                       style={{
@@ -107,7 +114,7 @@ export function CapabilityMatrix(): React.JSX.Element {
                     />
                   </>
                 ) : null}
-                {index === 4 ? (
+                {module.slug === "locale-inspector" ? (
                   <>
                     <span style={{ fontSize: 28 }}>Aa</span>
                     <span style={{ color: "#739daf" }}> / </span>
@@ -116,7 +123,7 @@ export function CapabilityMatrix(): React.JSX.Element {
                     <span style={{ fontSize: 28 }}>Әә</span>
                   </>
                 ) : null}
-                {index === 5 ? (
+                {module.slug === "form-workbench" ? (
                   <svg viewBox="0 0 260 90">
                     <rect
                       x="15"

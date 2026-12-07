@@ -22,7 +22,7 @@ test("no JavaScript keeps preview controls disabled and workbench links usable",
   ])
     await expect(page.locator(`#${chapter}`)).toBeVisible();
   const previews = page.getByRole("button", { name: /^Preview / });
-  await expect(previews).toHaveCount(6);
+  await expect(previews).toHaveCount(7);
   for (const preview of await previews.all())
     await expect(preview).toBeDisabled();
   await page
@@ -33,7 +33,7 @@ test("no JavaScript keeps preview controls disabled and workbench links usable",
   ).toBeVisible();
   await context.close();
 });
-test("four chapter flagship has six real module routes and private preview metadata", async ({
+test("four chapter flagship has seven real module routes and private preview metadata", async ({
   page,
 }) => {
   await page.goto("/studio");
@@ -49,9 +49,9 @@ test("four chapter flagship has six real module routes and private preview metad
     await expect(page.locator("#" + id)).toHaveCount(1);
   await expect(
     page.getByRole("link", {
-      name: /^Open (Policy|Data|Architecture|Interface|Locale|Form)/,
+      name: /^Open (Policy|Fact|Data|Architecture|Interface|Locale|Form)/,
     }),
-  ).toHaveCount(6);
+  ).toHaveCount(7);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",
     /noindex/,

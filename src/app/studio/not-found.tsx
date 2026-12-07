@@ -6,8 +6,7 @@ export default function StudioNotFound() {
       <p className={styles.eyebrow}>404 / OUTSIDE THE EXPERIMENT</p>
       <h1>This experiment does not exist.</h1>
       <p className={styles.moduleIntro}>
-        There are six workbenches to explore. Return to the matrix to choose
-        one.
+        Return to the capability matrix to choose a workbench.
       </p>
       <Link href="/studio" className={styles.action}>
         Back to the lab

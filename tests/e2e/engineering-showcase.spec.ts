@@ -110,3 +110,63 @@ test("project index and published build logs link directly to case studies", asy
   await log.getByRole("link", { name: "Case study: Gemini workflow suite" }).click();
   await expect(page).toHaveURL(/\/projects\/gemini-workflow-suite$/);
 });
+
+test("both libraries expose the curated repositories and link to the comparison", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  for (const path of ["/library", "/v2/library"]) {
+    await page.goto(path);
+    await page.getByRole("link", { name: "Browse GitHub picks" }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}#github-picks$`));
+    const picks = page.getByRole("region", { name: "GitHub picks" });
+    await expect(picks.getByRole("heading", { name: "Data engineering" })).toBeVisible();
+    await expect(picks.getByRole("heading", { name: "Software engineering" })).toBeVisible();
+    await expect(picks.getByRole("heading", { name: "AI engineering" })).toBeVisible();
+    await expect(picks.locator('a[href^="https://github.com/"]')).toHaveCount(9);
+    await expect(picks.getByRole("link", { name: "RelaDiff" })).toHaveAttribute("href", "https://github.com/erezsh/reladiff");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+  }
+  await page.getByRole("link", { name: "Try a snapshot comparison" }).click();
+  await expect(page).toHaveURL(/\/projects\/steam-data-pipeline#snapshot-reconciliation$/);
+  await expect(page.getByRole("heading", { name: "Reconcile a catalog backfill" })).toBeVisible();
+});
+
+test("equal row counts can hide changed, missing and unexpected records", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto("/projects/steam-data-pipeline#snapshot-reconciliation");
+  const comparison = page.getByRole("region", { name: "Reconcile a catalog backfill" });
+  await expect(comparison.getByRole("status")).toHaveText("4 source rows · 4 target rows · 3 differences");
+  await expect(comparison.getByRole("row", { name: /mosaic-run/ })).toContainText("Target only");
+  await expect(comparison.getByRole("row", { name: /riverline/ })).toContainText("Price differs");
+  await expect(comparison.getByRole("row", { name: /tide-atlas/ })).toContainText("Source only");
+  await expect(comparison.getByRole("row", { name: /signal-vale/ })).toHaveCount(0);
+
+  await comparison.getByLabel("Target snapshot").selectOption("replay");
+  await expect(comparison.getByRole("status")).toHaveText("4 source rows · 4 target rows · 0 differences");
+  await expect(comparison.getByRole("table")).toHaveCount(0);
+  await comparison.getByLabel("Show matching rows").check();
+  await expect(comparison.getByRole("table").getByRole("row")).toHaveCount(5);
+  await expect(comparison.getByRole("row", { name: /signal-vale/ }).getByRole("cell", { name: "$0.00" })).toHaveCount(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+});
+
+test("duplicate game IDs block reconciliation until a valid snapshot is selected", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto("/projects/steam-data-pipeline#snapshot-reconciliation");
+  const comparison = page.getByRole("region", { name: "Reconcile a catalog backfill" });
+  const snapshotSelect = comparison.getByLabel("Target snapshot");
+  const status = comparison.getByRole("status");
+
+  await comparison.getByLabel("Show matching rows").check();
+  await snapshotSelect.selectOption({ label: "Duplicate IDs" });
+  await expect(status).toContainText("Reconciliation blocked");
+  await expect(status).toContainText("riverline (source, 2 rows)");
+  await expect(status).toContainText("orbit-relay (target, 2 rows)");
+  await expect(comparison.getByRole("table")).toHaveCount(0);
+  await expect(comparison.getByText(/Every source row matches/)).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+
+  await snapshotSelect.selectOption("replay");
+  await expect(status).toHaveText("4 source rows · 4 target rows · 0 differences");
+  await expect(comparison.getByRole("table").getByRole("row")).toHaveCount(5);
+  await expect(comparison.getByRole("row", { name: /signal-vale/ }).getByRole("cell", { name: "$0.00" })).toHaveCount(2);
+});

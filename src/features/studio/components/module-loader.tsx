@@ -44,6 +44,10 @@ const views: Record<ModuleSlug, ComponentType<ModuleViewProps>> = {
     ssr: false,
     loading: ModuleLoading,
   }),
+  "fact-history": dynamic(() => import("../modules/fact-history/view"), {
+    ssr: false,
+    loading: ModuleLoading,
+  }),
 };
 
 class ModuleBoundary extends Component<

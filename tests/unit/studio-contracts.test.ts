@@ -7,9 +7,9 @@ import {
   createSceneSignals,
   resetSceneSignals,
 } from "../../src/features/studio/runtime/signals";
-test("six serializable workbenches have honest initial fixtures", () => {
-  assert.equal(modules.length, 6);
-  assert.equal(new Set(modules.map((m) => m.slug)).size, 6);
+test("seven serializable workbenches have honest initial fixtures", () => {
+  assert.equal(modules.length, 7);
+  assert.equal(new Set(modules.map((m) => m.slug)).size, 7);
   assert.equal(getModule("unknown"), undefined);
   assert.deepEqual(JSON.parse(JSON.stringify(modules)), modules);
   for (const m of modules) {

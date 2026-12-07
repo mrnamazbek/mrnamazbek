@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { engineeringWork } from "@/features/engineering/work";
 import { WorkVisual } from "@/features/engineering/work-visual";
+import { SnapshotReconciliation } from "@/features/engineering/snapshot-reconciliation";
 import styles from "@/features/engineering/engineering.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -60,6 +61,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <h2>What I’d test next</h2>
           <p>{work.lesson}</p>
         </section>
+        {work.theme === "data" && <SnapshotReconciliation />}
       </div>
       <div className={styles.caseActions}>
         <a className="text-link" href={work.source}>View source <ArrowUpRight size={17} aria-hidden="true" /></a>

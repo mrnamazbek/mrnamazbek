@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { getBooks } from "@/lib/content";
 import { PageHeading } from "@/components/ui/page-heading";
 import { BookList } from "@/components/content/filterable-lists";
+import { GitHubPicks } from "@/components/content/github-picks";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Library",
   description:
-    "A personal bookshelf of data systems, software craftsmanship, engineering, and ideas worth returning to.",
+    "Books and GitHub picks for data systems, software engineering, and AI.",
 };
 export default async function LibraryPage() {
   const books = await getBooks();
@@ -23,8 +24,10 @@ export default async function LibraryPage() {
           collection that keeps shaping the way I think about systems and
           software.
         </p>
+        <a className="text-link" href="#github-picks">Browse GitHub picks</a>
       </PageHeading>
       <BookList books={books} />
+      <GitHubPicks />
     </>
   );
 }

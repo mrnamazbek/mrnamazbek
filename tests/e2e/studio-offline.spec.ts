@@ -8,6 +8,7 @@ test.use({
 
 const fixtures = [
   ["policy-workflow", "Policy Workflow", "240 LAB credits → hub-a"],
+  ["fact-history", "Fact History", "Synthetic spending limit (USD)"],
   ["data-explorer", "Data Explorer", "19 invented records · four categories"],
   [
     "architecture",
@@ -35,7 +36,7 @@ test("every Studio document is visibly readable with JavaScript disabled", async
   await expect(hero).toBeVisible();
   await hero.scrollIntoViewIfNeeded();
   await expect(hero).toBeInViewport();
-  await expect(page.getByRole("button", { name: /^Preview / })).toHaveCount(6);
+  await expect(page.getByRole("button", { name: /^Preview / })).toHaveCount(7);
   for (const button of await page
     .getByRole("button", { name: /^Preview / })
     .all())

@@ -14,6 +14,22 @@ export const modules: readonly ModuleDefinition[] = [
     ],
   },
   {
+    slug: "fact-history",
+    title: "Fact History",
+    summary:
+      "Query a temporal fact without overwriting history. Inspect as-of validity windows and the episode behind each change.",
+    boundary: "Local simulation",
+    featureIds: [],
+    initialSample: [
+      { label: "Fact", value: "Synthetic spending limit (USD)" },
+      {
+        label: "Episodes",
+        value: "ep-1 (2026-03-10: 500 USD) · ep-2 (2026-03-20: 1200 USD)",
+      },
+      { label: "Window", value: "Half-open [effective, next) · YYYY-MM-DD" },
+    ],
+  },
+  {
     slug: "data-explorer",
     title: "Data Explorer",
     summary:
