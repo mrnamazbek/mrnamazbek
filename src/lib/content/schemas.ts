@@ -69,7 +69,7 @@ export const monthlyFeatureSchema = z.object({
       type: z.literal("tradeoff_matrix"), heading: text, description: z.string(),
       config: z.object({
         question: text,
-        options: z.array(z.object({ label: text, hint: z.string(), scores: z.record(z.number().min(0).max(10)) })).min(2).max(4),
+        options: z.array(z.object({ label: text, hint: z.string(), scores: z.record(z.string(), z.number().min(0).max(10)) })).min(2).max(4),
         outcomes: z.array(z.object({ id: text, title: text, description: text })).min(2).max(4),
       }),
     }),
