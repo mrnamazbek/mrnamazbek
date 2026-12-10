@@ -1,7 +1,10 @@
 import type { NextConfig } from 'next';
 
+const enableGoRoutes = process.env.STEAM_GO_ROUTES === '1';
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  ...(enableGoRoutes ? { experimental: { goRoutes: true } } : {}),
   outputFileTracingIncludes: {
     '/*': ['./blog/*.md', './assets/*.json'],
   },

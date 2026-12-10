@@ -61,7 +61,21 @@ export default async function CaseStudyPage({ params }: Props) {
           <h2>What I’d test next</h2>
           <p>{work.lesson}</p>
         </section>
-        {work.theme === "data" && <SnapshotReconciliation />}
+        {work.theme === "data" && (
+          <>
+            <SnapshotReconciliation />
+            <section id="runtime-comparison" className={styles.reconciliation}>
+              <h2>Compare TypeScript and Go</h2>
+              <p>Each handler reconciles the same sample catalog and returns its row counts and key conflicts.</p>
+              <div className="button-row">
+                <a className="text-link" href="/api/steam-reconciliation/ts">View TypeScript result <ArrowUpRight size={17} aria-hidden="true" /></a>
+                {process.env.STEAM_GO_ROUTES === "1" && (
+                  <a className="text-link" href="/api/steam-reconciliation/go">View Go result <ArrowUpRight size={17} aria-hidden="true" /></a>
+                )}
+              </div>
+            </section>
+          </>
+        )}
       </div>
       <div className={styles.caseActions}>
         <a className="text-link" href={work.source}>View source <ArrowUpRight size={17} aria-hidden="true" /></a>

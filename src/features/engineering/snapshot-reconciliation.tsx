@@ -3,63 +3,12 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import styles from "./engineering.module.css";
-
-type SnapshotRow = readonly [gameId: string, priceCents: number];
-type ScenarioKey = "initial" | "replay" | "duplicates";
-type SnapshotSide = "source" | "target";
-
-type DuplicateIssue = {
-  readonly side: SnapshotSide;
-  readonly gameId: string;
-  readonly count: number;
-};
-
-type SnapshotPair = {
-  readonly source: readonly SnapshotRow[];
-  readonly target: readonly SnapshotRow[];
-};
-
-const baseSourceRows: readonly SnapshotRow[] = [
-  ["orbit-relay", 1299],
-  ["riverline", 1599],
-  ["signal-vale", 0],
-  ["tide-atlas", 2199],
-];
-
-const scenarios: Record<ScenarioKey, SnapshotPair> = {
-  initial: {
-    source: baseSourceRows,
-    target: [
-      ["mosaic-run", 499],
-      ["orbit-relay", 1299],
-      ["riverline", 1499],
-      ["signal-vale", 0],
-    ],
-  },
-  replay: {
-    source: baseSourceRows,
-    target: [
-      ["signal-vale", 0],
-      ["tide-atlas", 2199],
-      ["riverline", 1599],
-      ["orbit-relay", 1299],
-    ],
-  },
-  duplicates: {
-    source: [
-      ["orbit-relay", 1299],
-      ["riverline", 1599],
-      ["riverline", 1699],
-      ["signal-vale", 0],
-    ],
-    target: [
-      ["orbit-relay", 1299],
-      ["orbit-relay", 1399],
-      ["riverline", 1599],
-      ["signal-vale", 0],
-    ],
-  },
-};
+import {
+  isScenarioKey,
+  reconcileSnapshots,
+  STEAM_SCENARIOS,
+  type ScenarioKey,
+} from "./steam-reconciliation";
 
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
@@ -67,49 +16,10 @@ function price(cents: number | undefined) {
   return cents === undefined ? "—" : dollars.format(cents / 100);
 }
 
-function isScenarioKey(value: string): value is ScenarioKey {
-  return value === "initial" || value === "replay" || value === "duplicates";
-}
-
-function findDuplicates(rows: readonly SnapshotRow[], side: SnapshotSide): DuplicateIssue[] {
-  const counts: Record<string, number> = Object.create(null);
-  for (const [gameId] of rows) {
-    counts[gameId] = (counts[gameId] ?? 0) + 1;
-  }
-  return Object.keys(counts)
-    .filter((gameId) => counts[gameId] > 1)
-    .sort()
-    .map((gameId) => ({ side, gameId, count: counts[gameId] }));
-}
-
-function reconcileSnapshots(sourceRows: readonly SnapshotRow[], targetRows: readonly SnapshotRow[]) {
-  const duplicates = [
-    ...findDuplicates(sourceRows, "source"),
-    ...findDuplicates(targetRows, "target"),
-  ];
-  if (duplicates.length > 0) {
-    return { valid: false as const, duplicates };
-  }
-
-  const source = new Map(sourceRows);
-  const target = new Map(targetRows);
-  const keys = [...new Set([...source.keys(), ...target.keys()])].sort();
-  const rows = keys.map((key) => ({ key, sourcePrice: source.get(key), targetPrice: target.get(key) }));
-  const differences = rows.filter(({ sourcePrice, targetPrice }) => sourcePrice !== targetPrice);
-
-  return {
-    valid: true as const,
-    sourceCount: source.size,
-    targetCount: target.size,
-    rows,
-    differences,
-  };
-}
-
 export function SnapshotReconciliation() {
   const [run, setRun] = useState<ScenarioKey>("initial");
   const [showMatches, setShowMatches] = useState(false);
-  const { source: sourceRows, target: targetRows } = scenarios[run];
+  const { source: sourceRows, target: targetRows } = STEAM_SCENARIOS[run];
   const result = reconcileSnapshots(sourceRows, targetRows);
   const visibleRows = result.valid ? (showMatches ? result.rows : result.differences) : [];
 
