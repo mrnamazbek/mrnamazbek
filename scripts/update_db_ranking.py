@@ -30,13 +30,8 @@ def fetch_html(url: str) -> str:
         },
     )
     context = ssl.create_default_context()
-    try:
-        with urlopen(req, timeout=30, context=context) as resp:
-            return resp.read().decode("utf-8", errors="replace")
-    except Exception:
-        insecure_context = ssl._create_unverified_context()
-        with urlopen(req, timeout=30, context=insecure_context) as resp:
-            return resp.read().decode("utf-8", errors="replace")
+    with urlopen(req, timeout=30, context=context) as resp:
+        return resp.read().decode("utf-8", errors="replace")
 
 
 def parse_top10(html: str):

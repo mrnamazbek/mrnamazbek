@@ -196,7 +196,12 @@ function initDockerGenerator() {
             const res = await fetch('assets/db_ranking.json', { cache: 'no-cache' });
             if (res.ok) {
                 const data = await res.json();
-                dbType.innerHTML = data.map(db => `<option value="${db.name.toLowerCase()}" class="bg-gray-900">${db.name}</option>`).join('');
+                const options = data.map(({ name }) => {
+                    const option = new Option(name, name.toLowerCase());
+                    option.className = 'bg-gray-900';
+                    return option;
+                });
+                dbType.replaceChildren(...options);
 
                 // Trigger change to set default values for the first item
                 dbType.dispatchEvent(new Event('change'));
