@@ -29,3 +29,5 @@ node scripts/benchmark-steam-reconciliation.mjs 4195
 ```
 
 The benchmark targets loopback. Hosted Preview serves the four-row samples. The 10,000-row workload requires the explicit `STEAM_BENCHMARK` runtime flag.
+
+On Vercel, set `STEAM_GO_ROUTES=1` and `NEXT_ENABLE_ADAPTER=1` for both build and runtime on the Preview deployment. The adapter uses the root `go.mod` to provision the Go toolchain.
